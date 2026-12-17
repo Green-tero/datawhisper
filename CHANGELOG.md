@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.92] - 2026-12-17
+
+### Fixed
+
+- **Duplicate Column Names in Dashboard Auto-Charts**: Disambiguated duplicate column names (e.g. `id`, `id_2`) and added row-length bounds checks in `auto_charts()` (`visualization/dashboard.py`) so queries with repeated column names no longer overwrite chart metadata or index the wrong column.
+- **Synthetic Data Empty-Table Guard**: Added a defensive `rows and table.columns` guard in `SyntheticDataGenerator.generate_dataset()` (`core/synthetic.py`) when falling back to the first column for downstream foreign keys.
+- **Configuration Reference Sync**: Aligned `docs/configuration.md` environment variable names and defaults (`DW_DECISION_PROVIDER`, `DW_DECISION_MODEL_PATH`, `DW_LAYA_ENDPOINT`, `DW_LLM_MODEL`, `DW_LLM_TEMPERATURE`, `DW_QUERY_TIMEOUT`, `DW_MAX_ROWS`, `DW_MAX_REPAIRS`, `DW_MAX_SCAN_ROWS`, `DW_GRAPH_MAX_TOKENS`, `DW_PII_DP_*`) with `DataWhisperConfig.from_env()`.
+
 ## [1.5.9] - 2026-11-22
 
 ### Fixed & Hardened

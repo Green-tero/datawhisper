@@ -172,28 +172,38 @@ def auto_charts(
     """Infer and render the charts this batch can actually support."""
     if not rows:
         return []
+    seen_names: dict[str, int] = {}
+    unique_columns: list[str] = []
+    for name in columns:
+        count = seen_names.get(name, 0) + 1
+        seen_names[name] = count
+        unique_columns.append(name if count == 1 else f"{name}_{count}")
+
     blocks: list[ChartBlock] = []
     kinds = {
         name: _column_kind([row[index] for row in rows if index < len(row)])
-        for index, name in enumerate(columns)
+        for index, name in enumerate(unique_columns)
     }
 
     datetime_columns = [name for name, kind in kinds.items() if kind == "datetime"]
     numeric_columns = [name for name, kind in kinds.items() if kind == "numeric"]
     categorical_columns = [
         name
-        for name, kind in kinds.items()
-        if kind == "categorical" and 1 < len({row[columns.index(name)] for row in rows}) <= 25
+        for index, (name, kind) in enumerate(kinds.items())
+        if kind == "categorical" and 1 < len({row[index] for row in rows if index < len(row)}) <= 25
     ]
 
     if datetime_columns and numeric_columns:
         time_column = datetime_columns[0]
         measure = numeric_columns[0]
-        time_index, measure_index = columns.index(time_column), columns.index(measure)
+        time_index, measure_index = unique_columns.index(time_column), unique_columns.index(measure)
         points = [
             (_parse_datetime(row[time_index]), row[measure_index])
             for row in rows
-            if _is_numeric(row[measure_index]) and _parse_datetime(row[time_index]) is not None
+            if time_index < len(row)
+            and measure_index < len(row)
+            and _is_numeric(row[measure_index])
+            and _parse_datetime(row[time_index]) is not None
         ]
         if points:
             figure = go.Figure(
@@ -210,8 +220,8 @@ def auto_charts(
             blocks.append(ChartBlock("Timeseries", _figure_html(figure)))
 
     for name in numeric_columns[:3]:
-        index = columns.index(name)
-        values = [float(row[index]) for row in rows if _is_numeric(row[index])]
+        index = unique_columns.index(name)
+        values = [float(row[index]) for row in rows if index < len(row) and _is_numeric(row[index])]
         figure = go.Figure(go.Histogram(x=values, marker_color=_ACCENT, nbinsx=24))
         figure.update_layout(_dark_layout(f"Distribution of {name}"))
         figure.update_xaxes(gridcolor=_BORDER)
@@ -222,7 +232,7 @@ def auto_charts(
         for left in numeric_columns:
             row_values: list[float | None] = []
             for right in numeric_columns:
-                xs, ys = _aligned_numeric(columns, rows, left, right)
+                xs, ys = _aligned_numeric(unique_columns, rows, left, right)
                 row_values.append(_pearson(xs, ys))
             matrix.append(row_values)
         if any(value is not None for line in matrix for value in line):
@@ -245,8 +255,10 @@ def auto_charts(
             blocks.append(ChartBlock("Correlations", _figure_html(figure, height=380)))
 
     for name in categorical_columns[:2]:
-        index = columns.index(name)
-        counts = Counter(str(row[index]) for row in rows if row[index] is not None)
+        index = unique_columns.index(name)
+        counts = Counter(
+            str(row[index]) for row in rows if index < len(row) and row[index] is not None
+        )
         if not counts:
             continue
         top = counts.most_common(12)

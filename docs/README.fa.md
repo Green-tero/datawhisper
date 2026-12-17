@@ -1,4 +1,4 @@
-# دیتاویسپر (DataWhisper) — نسخه ۱.۵.۹
+# دیتاویسپر (DataWhisper) — نسخه ۱.۵.۹۲
 
 دیتاویسپر یک ابزار محلی برای تحلیل داده‌های رابطه‌ای و ناظر خودکار تغییرات دیتابیس در Pull Request است.
 
@@ -154,7 +154,7 @@ datawhisper ask "which customers have paid orders?" --source demo.sqlite
 | **مشاور ایندکس** | تحلیل شروط و تولید DDL | **~۰.۳۵ میلی‌ثانیه** |
 | **پالایش PII** | ۱۰٬۰۰۰ سلول در ۴ ستون با مسیرهای سریع | **~۶۱ میلی‌ثانیه** |
 | **تولید داده ساختگی** | ۱٬۰۰۰ سطر با حفظ کلید خارجی | **~۲.۹۴ میلی‌ثانیه** |
-| **سوئیت کامل تست‌ها** | ۲۰۶ تست واحد و یکپارچگی | **~۶.۲ ثانیه** |
+| **سوئیت کامل تست‌ها** | ۲۰۷ تست واحد و یکپارچگی | **~۶.۲ ثانیه** |
 
 اجرای بنچمارک‌ها:
 ```bash
@@ -171,7 +171,7 @@ poetry install --with dev --extras "duckdb arrow postgres llm"
 pre-commit install
 
 # اجرای دروازه‌های کیفی
-poetry run pytest -v          # ۲۰۶ تست سبز
+poetry run pytest -v          # ۲۰۷ تست سبز
 poetry run ruff check .       # بررسی لینتر
 poetry run black --check .    # بررسی فرمت کد
 poetry run mypy datawhisper   # تایپ چکینگ استاتیک

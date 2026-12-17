@@ -156,9 +156,11 @@ class SyntheticDataGenerator:
             if pk_indices:
                 pk_idx = pk_indices[0]
                 generated_pks[t_name] = [r[pk_idx] for r in rows]
-            else:
+            elif rows and table.columns:
                 # Fallback to first column
                 generated_pks[t_name] = [r[0] for r in rows]
+            else:
+                generated_pks[t_name] = []
 
         return dataset
 

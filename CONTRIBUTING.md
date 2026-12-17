@@ -31,7 +31,7 @@ poetry run pre-commit install
 All contributions must pass our standard quality checks before being merged:
 
 ```bash
-# 1. Run the full test suite (206 tests)
+# 1. Run the full test suite (207 tests)
 poetry run pytest -v
 
 # 2. Run Ruff linting

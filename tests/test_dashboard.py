@@ -78,3 +78,17 @@ def test_render_audit_html_structure() -> None:
     assert "CI Audit" in html
     assert "PR 42" in html
     assert "Schema drift" in html
+
+
+def test_auto_charts_handles_duplicate_column_names() -> None:
+    columns = ["id", "id", "status"]
+    rows = [
+        [1, 100.0, "paid"],
+        [2, 200.0, "pending"],
+        [3, 300.0, "paid"],
+        [4, 400.0, "refunded"],
+    ]
+    charts = auto_charts(columns, rows)
+    headings = [c.heading for c in charts]
+    assert "Distribution · id" in headings
+    assert "Distribution · id_2" in headings

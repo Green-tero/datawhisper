@@ -8,7 +8,7 @@ instead of re-deriving them.
 
 - **Product:** DataWhisper — local-first agentic database copilot and CI/CD
   database governance engine. Public repo: `Green-tero/datawhisper`.
-- **Release line:** 1.5.x (current release 1.5.9). Keep `pyproject.toml`,
+- **Release line:** 1.5.x (current release 1.5.92). Keep `pyproject.toml`,
   `datawhisper/__init__.py`, README badge and CHANGELOG in sync on every bump.
 - **Dual role:** interactive local CLI/dashboard AND an autonomous PR auditor
   GitHub Action. Both share the same core.
@@ -72,7 +72,7 @@ datawhisper/
 ## Testing & quality gates (required before pushing)
 
 ```bash
-poetry run pytest -v          # full suite (206 tests)
+poetry run pytest -v          # full suite (207 tests)
 poetry run ruff check .       # clean
 poetry run black --check .    # clean
 poetry run mypy datawhisper   # strict, no issues

@@ -1,4 +1,4 @@
-# DataWhisper v1.5.9
+# DataWhisper v1.5.92
 
 DataWhisper is a local data analysis tool and CI/CD pull request auditor for relational databases and columnar files.
 
@@ -6,7 +6,7 @@ It runs locally against SQLite, DuckDB, PostgreSQL, Parquet, and JSONL. It treat
 
 [![CI](https://github.com/Green-tero/datawhisper/actions/workflows/ci.yml/badge.svg)](https://github.com/Green-tero/datawhisper/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.13%20%7C%203.14%20%7C%203.15-blue)
-![Release](https://img.shields.io/badge/release-1.5.9-blue)
+![Release](https://img.shields.io/badge/release-1.5.92-blue)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 **Configuration reference:** [docs/configuration.md](docs/configuration.md) · **Changelog:** [CHANGELOG.md](CHANGELOG.md) · **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) · **Security:** [SECURITY.md](SECURITY.md)
@@ -172,7 +172,7 @@ datawhisper ask "which customers have paid orders?" --source demo.sqlite
 | **مشاور ایندکس** | تحلیل شروط و تولید DDL | **~۰.۳۵ میلی‌ثانیه** |
 | **پالایش PII** | ۱۰٬۰۰۰ سلول در ۴ ستون با مسیرهای سریع | **~۶۱ میلی‌ثانیه** |
 | **تولید داده ساختگی** | ۱٬۰۰۰ سطر با حفظ کلید خارجی | **~۲.۹۴ میلی‌ثانیه** |
-| **سوئیت کامل تست‌ها** | ۲۰۶ تست واحد و یکپارچگی | **~۶.۲ ثانیه** |
+| **سوئیت کامل تست‌ها** | ۲۰۷ تست واحد و یکپارچگی | **~۶.۲ ثانیه** |
 
 اجرای بنچمارک‌ها:
 ```bash
@@ -384,7 +384,7 @@ Measured on standard hardware (Windows, Python 3.15, in-memory engines):
 | **Index Recommendation** | AST predicate extraction and DDL | **~0.35 ms** |
 | **PII Scrubbing** | 10,000 cells across 4 columns (with fast-paths) | **~61 ms** |
 | **Synthetic Generation** | 1,000 rows with referential integrity | **~2.94 ms** |
-| **Full Test Suite** | 206 unit and integration tests | **~6.2 s** |
+| **Full Test Suite** | 207 unit and integration tests | **~6.2 s** |
 
 To reproduce these benchmarks locally:
 ```bash
@@ -401,7 +401,7 @@ poetry install --with dev --extras "duckdb arrow postgres llm"
 pre-commit install
 
 # Run quality checks
-poetry run pytest -v          # 206 tests passing
+poetry run pytest -v          # 207 tests passing
 poetry run ruff check .       # linting
 poetry run black --check .    # code style formatting
 poetry run mypy datawhisper   # strict static type check
